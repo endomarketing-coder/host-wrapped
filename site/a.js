@@ -6,7 +6,7 @@ const h2=x=>`<h2>${x}</h2>`,p=x=>`<p>${x}</p>`,num=x=>`<div class="n" data-n="${
 const lista=a=>a.length>1?a.slice(0,-1).join(', ')+' e '+a.at(-1):a[0];
 const ic=k=>`<svg class="ico" viewBox="0 0 24 24"><path d="${{alvo:'M12 3a9 9 0 1 0 9 9M12 8a4 4 0 1 0 4 4M12 12l9-9',data:'M4 6h16v15H4zM4 10h16M8 3v5M16 3v5',time:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21c0-8 14-8 14 0M17 4a4 4 0 0 1 0 7M19 15c2 1 3 3 3 6',bolo:'M4 21h16v-8H4zM4 17q4 3 8 0t8 0M12 13V8M12 3v2',sobe:'M3 18l6-6 4 4 8-10M15 6h6v6',trofeu:'M7 4h10v5a5 5 0 0 1-10 0zM7 6H3q0 5 5 5M17 6h4q0 5-5 5M12 14v6M8 21h8',raio:'M13 2L4 14h7l-1 8 10-13h-7z',coracao:'M12 21C-4 11 5-2 12 6c7-8 16 5 0 15z'}[k]}"/></svg>`;
 const PQ={'Raiz das conexões':'quem tem 8 anos ou mais de casa: viu o HOST crescer e ajuda a sustentar essa história.','Patrimônio do HOST':'quem tem de 4 a 8 anos de casa: carrega a nossa cultura e inspira quem chega.','Coleção de histórias':'quem tem de 2 a 4 anos de casa: já acumulou muitos encontros, desafios e memórias.','Conexão em alta':'quem tem de 1 a 2 anos de casa: já passou da chegada, criou laços e segue em ritmo crescente.','Nova frequência':'quem tem menos de 1 ano de casa: trouxe energia nova e um jeito próprio de conectar.','Onde a conexão começou':'quem fundou o HOST: foi daqui que todas as outras conexões partiram.','Sintonia própria':'quem soma com o HOST de um jeito único, que não se mede em tempo de casa.'};
-const TEMAS=[['#000','#f5f6ec','#c3d45f','#53532f'],['#f5f6ec','#1d1d10','#657a25','#dfe6b8'],['#53532f','#f5f6ec','#c3d45f','#68703a'],['#c3d45f','#10100a','#3f4022','#aebf4e'],['#8a9f40','#000','#fff','#77892f']];
+const TEMAS=[['#000','#f5f6ec','#c3d45f','#53532f'],['#f5f6ec','#1d1d10','#657a25','#dfe6b8'],['#53532f','#f5f6ec','#c3d45f','#68703a'],['#c3d45f','#10100a','#3f4022','#aebf4e'],['#8a9f40','#000','#000','#77892f']];
 let tema=TEMAS[0],revelada=false;
 function montar(){
 const n=d.niver,q=d.turma?.length,ob='Obrigado pela dedicação de todos os dias. Confiamos em você e no que ainda vamos construir juntos.';
@@ -47,11 +47,12 @@ const circ=(cx,cy,r,cor,l)=>{x.beginPath();x.arc(cx,cy,r,0,7);l?(x.strokeStyle=c
 x.fillStyle='#000';x.fillRect(0,0,1080,1920);x.textAlign='center';
 circ(540,560,330,'#53532f');circ(540,560,250,'#8a9f40');[370,410,450].forEach(r=>circ(540,560,r,'#c3d45f',3));
 const txt=(s,y,tam,cor='#f5f6ec',fam='Antonio',cx=540,max=920)=>{do x.font=`${fam=='Antonio'?700:600} ${tam}px ${fam}`;while(x.measureText(s).width>max&&--tam>16);x.fillStyle=cor;x.fillText(s,cx,y)};
-txt('HOST WRAPPED 2026',150,54);txt(d.nome.toUpperCase(),590,110,'#000','Antonio',540,440);
+const caixa=(a,b,w,h)=>{x.fillStyle='#1d1d12';x.beginPath();x.roundRect?x.roundRect(a,b,w,h,32):x.rect(a,b,w,h);x.fill()};
+caixa(230,85,620,95);txt('HOST WRAPPED 2026',150,54);txt(d.nome.toUpperCase(),590,110,'#000','Antonio',540,440);
 txt('Meu perfil HOST',1085,32,'#c3d45f','Figtree');txt(d.titulo.toUpperCase(),1170,76);
-const n=d.niver,bloco=(r,v,cx,y)=>{txt(r,y,30,'#c3d45f','Figtree',cx,420);txt(v,y+68,52,'#f5f6ec','Antonio',cx,420)};
+const n=d.niver,bloco=(r,v,cx,y)=>{caixa(cx-220,y-48,440,140);txt(r,y,30,'#c3d45f','Figtree',cx,420);txt(v,y+68,52,'#f5f6ec','Antonio',cx,420)};
 bloco('Tempo de casa',d.tempo||(d.fundador?'Fundador':'Do time'),300,1290);bloco('No HOST desde',d.ano?String(d.ano):d.fundador?'O começo':'Aqui e agora',780,1290);
-bloco('Meu aniversário',n?n.dia:'-',300,1460);bloco('Conquistas',d.conquistas.length?String(d.conquistas.length):'Presença',780,1460);
+bloco('Meu aniversário',n?n.dia:'-',540,1460);
 txt(n?.iguais.length?`Mesmo aniversário que ${lista(n.iguais)}`:d.cargo,1650,34,'#f5f6ec','Figtree');
 txt('ESSA HISTÓRIA TAMBÉM É SUA',1740,44,'#c3d45f');
 const h=await img('/img/host.png');x.drawImage(h,420,1780,240,240*h.height/h.width);
